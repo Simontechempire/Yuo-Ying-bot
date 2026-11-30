@@ -1,1 +1,154 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yue Ying - Pairing Session</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px}img{width:160px;height:160px;border-radius:50%;border:4px solid #a855f7;object-fit:cover}h1{font-size:32px;margin:10px 0}.box{background:#111;border:1px solid #333;border-radius:16px;padding:20px;margin:15px auto;max-width:460px}input{width:100%;padding:14px;border-radius:10px;border:1px solid #a855f7;background:#000;color:#fff;font-size:16px;margin:10px 0}button{width:100%;padding:14px;background:#a855f7;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}button:disabled{opacity:0.5}a{color:#a855f7;text-decoration:none}.badge{display:inline-block;background:#1a1a1a;border:1px solid #333;padding:6px 12px;border-radius:20px;margin:3px;font-size:13px}#codeBox{display:none;margin-top:12px;background:#1a1a1a;padding:16px;border-radius:10px;border:1px solid #a855f7}#code{font-size:28px;letter-spacing:4px;font-weight:bold;color:#a855f7}</style></head><body><img src="https://i.postimg.cc/XvfKDpCV/file-00000000f0a081f4b2317f3292ed0b18.png"><h1>⚡ YUE YING ⚡</h1><p>Faceless Tech | Pairing Session Method</p><div><span class="badge">500 Commands</span><span class="badge">17 Categories</span><span class="badge">Prefix .</span><span class="badge">Multi Device</span><span class="badge">Anti-Ban ON</span></div><div class="box"><h3>🔗 Pairing Session - True Two Site</h3><p style="margin:10px 0;color:#aaa">Enter BOT NUMBER - The number that will become Yue Ying<br>NOT your personal number, NOT David's number</p><input id="num" placeholder="Enter WhatsApp Number e.g 2348071569915" inputmode="numeric"><button id="btn" onclick="generate()">Generate Code To Link</button><div id="codeBox"><p>Your Pairing Code:</p><div id="code">----</div><p style="font-size:13px;color:#aaa;margin-top:8px">Go to WhatsApp > Linked Devices > Link with phone number > Enter this code<br>Code expires in 60 seconds</p></div><p id="msg" style="margin-top:10px;color:#ff6b6b"></p></div><div class="box"><h3>📡 Status</h3><p id="status">Checking...</p><button onclick="checkStatus()" style="margin-top:10px;background:#222">Refresh Status</button></div><div class="box"><h3>📢 Channels - Auto Join After Linking</h3><p style="margin-top:10px"><a href="https://t.me/nayalovebotupdate">Telegram 1</a> • <a href="https://t.me/simontech2027">Telegram 2</a> • <a href="https://t.me/queenbackupchannel">Telegram 3</a> • <a href="https://t.me/yuoying">Telegram 4</a></p><p style="margin-top:10px"><a href="https://whatsapp.com/channel/0029Vb9WJqQA89MqERzbHG0n">WhatsApp Channel - Auto Join</a></p></div><p style="color:#666;margin-top:15px">✦ POWERED BY YUE YING ✦ SMART • FAST • POWERFUL</p><script>async function generate(){const num=document.getElementById('num').value.trim();const msg=document.getElementById('msg');const btn=document.getElementById('btn');if(!num||num.length<10){msg.innerText='Enter valid WhatsApp number e.g 2348071569915';return;}btn.disabled=true;btn.innerText='Generating...';msg.innerText='';try{const r=await fetch('/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:num})});const d=await r.json();if(d.success){document.getElementById('codeBox').style.display='block';document.getElementById('code').innerText=d.code;msg.style.color='#4ade80';msg.innerText='Code generated! Enter it in WhatsApp now.';}else{msg.style.color='#ff6b6b';msg.innerText=d.message;}}catch(e){msg.innerText='Failed - Try again';}btn.disabled=false;btn.innerText='Generate Code To Link';}async function checkStatus(){try{const r=await fetch('/status');const d=await r.json();document.getElementById('status').innerText=`Connected: ${d.connected?'Yes ✅':'No ❌'} | ${d.pairing.status} | Uptime: ${(d.uptime/60).toFixed(1)} min`;}catch{}}checkStatus();setInterval(checkStatus,5000);</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUE YING — Pair</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--vio:#a855f7;--vio2:#7c3aed;--bg:#050508}
+body{background:var(--bg);color:#fff;font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 50% -10%,#a855f733,transparent 70%),radial-gradient(500px 300px at 90% 90%,#7c3aed22,transparent 70%);pointer-events:none}
+.wrap{max-width:430px;margin:0 auto;padding:28px 18px 40px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:2px;color:#888}
+.top b{color:#fff}
+.live{display:flex;align-items:center;gap:6px;color:#4ade80}
+.live i{width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 0 0 #4ade8044;animation:pulse 1.5s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero{text-align:center;margin:28px 0 22px}
+.avatar{width:112px;height:112px;border-radius:32px;object-fit:cover;border:1px solid #ffffff22;box-shadow:0 0 0 1px #a855f7,0 20px 50px #a855f755;transform:rotate(-2deg)}
+.hero h1{font-size:38px;letter-spacing:-1px;margin:16px 0 4px}
+.hero h1 span{color:var(--vio)}
+.hero p{color:#888;font-size:13px}
+.hero p b{color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
+.stat{background:#0d0d14;border:1px solid #ffffff12;border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{font-size:18px;display:block}
+.stat span{font-size:10px;letter-spacing:1px;color:#888}
+.card{background:linear-gradient(180deg,#12121c,#0a0a10);border:1px solid #ffffff14;border-radius:24px;padding:20px;box-shadow:0 20px 50px #0008}
+.card h2{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#888;line-height:1.5}
+label{font-size:11px;letter-spacing:1px;color:#aaa;display:block;margin:16px 0 8px}
+.input-wrap{display:flex;background:#000;border:1px solid #ffffff1a;border-radius:14px;overflow:hidden}
+.input-wrap:focus-within{border-color:var(--vio)}
+.prefix{padding:0 12px;display:flex;align-items:center;color:#888;font-size:14px;border-right:1px solid #ffffff14}
+input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:15px 12px;font-size:16px;font-family:'JetBrains Mono',monospace}
+input::placeholder{color:#444}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--vio),var(--vio2));color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 30px #a855f744}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.6}
+#codeBox{display:none;margin-top:16px;background:#000;border:1px dashed var(--vio);border-radius:16px;padding:16px;text-align:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+#codeBox small{color:#888;letter-spacing:2px;font-size:10px}
+#code{font-family:'JetBrains Mono',monospace;font-size:32px;letter-spacing:8px;margin:8px 0;color:#fff}
+#codeBox p{font-size:11px}
+.copy{margin-top:10px;background:#1a1a1a;border:1px solid #ffffff1a;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;cursor:pointer;width:auto}
+#msg{font-size:12px;text-align:center;margin-top:10px;min-height:16px}
+#msg.ok{color:#4ade80}
+#msg.err{color:#ff6b6b}
+.steps{margin-top:18px;display:grid;gap:10px}
+.step{display:flex;gap:12px;background:#0d0d14;border:1px solid #ffffff10;border-radius:16px;padding:12px}
+.step b{width:24px;height:24px;min-width:24px;background:var(--vio);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.step div{font-size:12px;line-height:1.4}
+.step div span{color:#888}
+.status-row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#0d0d14;border:1px solid #ffffff10;border-radius:14px;padding:12px 14px;font-size:12px}
+.status-row b{color:#4ade80}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.links a{text-decoration:none;color:#fff;background:#12121c;border:1px solid #ffffff12;border-radius:14px;padding:12px;text-align:center;font-size:12px}
+.links a small{display:block;color:#888;margin-top:3px}
+.foot{text-align:center;margin-top:22px;color:#555;font-size:11px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>YUE <b>YING</b></span><span class="live"><i></i> ONLINE</span></div>
+
+<div class="hero">
+<img class="avatar" src="https://i.postimg.cc/XvfKDpCV/file-00000000f0a081f4b2317f3292ed0b18.png" alt="Yue Ying">
+<h1>YUE <span>YING</span></h1>
+<p>By <b>Faceless Tech</b> • Pairing Session • Multi Device</p>
+</div>
+
+<div class="stats">
+<div class="stat"><b>500</b><span>COMMANDS</span></div>
+<div class="stat"><b>17</b><span>CATEGORIES</span></div>
+<div class="stat"><b>.</b><span>PREFIX</span></div>
+</div>
+
+<div class="card">
+<h2>🔗 Link Your WhatsApp</h2>
+<p>Enter the BOT number. Not your personal number. You will get an 8-digit code.</p>
+<label>WHATSAPP NUMBER</label>
+<div class="input-wrap"><span class="prefix">+</span><input id="num" inputmode="numeric" placeholder="2348071569915" autocomplete="off"></div>
+<button id="btn" onclick="generate()">Generate Pairing Code →</button>
+<div id="msg"></div>
+<div id="codeBox">
+<small>YOUR PAIRING CODE</small>
+<div id="code">--------</div>
+<p>WhatsApp → Linked Devices → Link with phone number → Paste code</p>
+<button class="copy" onclick="copyCode()">Copy Code</button>
+</div>
+</div>
+
+<div class="steps">
+<div class="step"><b>1</b><div>Enter BOT number & tap Generate<br><span>Code appears in 2 seconds</span></div></div>
+<div class="step"><b>2</b><div>Open WhatsApp on BOT phone<br><span>Linked Devices → Link with phone number</span></div></div>
+<div class="step"><b>3</b><div>Paste code & done<br><span>Bot auto-joins channel + sets profile pic</span></div></div>
+</div>
+
+<div class="status-row"><span>Bot Status</span><b id="status">Checking...</b></div>
+
+<div class="links">
+<a href="https://t.me/yuoying">Telegram Bot<small>@yuoying</small></a>
+<a href="https://whatsapp.com/channel/0029Vb9WJqQA89MqERzbHG0n">WhatsApp<small>Channel</small></a>
+<a href="https://t.me/nayalovebotupdate">Channel 1<small>Telegram</small></a>
+<a href="https://t.me/simontech2027">Channel 2<small>Telegram</small></a>
+</div>
+
+<div class="foot">✦ POWERED BY YUE YING ✦</div>
+</div>
+
+<script>
+let lastCode = '';
+async function generate(){
+  const num = document.getElementById('num').value.trim().replace(/[^0-9]/g,'');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('btn');
+  if(!num || num.length < 10){ msg.className='err'; msg.innerText='Enter valid number e.g 2348071569915'; return; }
+  btn.disabled = true; btn.innerText = 'Generating...'; msg.innerText = '';
+  try{
+    const r = await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:num,number:num})});
+    const d = await r.json();
+    if(d.success && d.code){
+      lastCode = d.code;
+      document.getElementById('codeBox').style.display = 'block';
+      document.getElementById('code').innerText = d.code;
+      msg.className = 'ok'; msg.innerText = 'Code generated! Enter it in WhatsApp now.';
+      document.getElementById('codeBox').scrollIntoView({behavior:'smooth',block:'center'});
+    } else {
+      msg.className = 'err'; msg.innerText = d.message || 'Failed - Try again';
+    }
+  }catch(e){ msg.className='err'; msg.innerText='Server not ready - Wait 10s and try again'; }
+  btn.disabled = false; btn.innerText = 'Generate Pairing Code →';
+}
+function copyCode(){
+  if(!lastCode) return;
+  navigator.clipboard.writeText(lastCode);
+  const m = document.getElementById('msg');
+  m.className='ok'; m.innerText='Copied! Paste it in WhatsApp';
+}
+async function checkStatus(){
+  try{
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    document.getElementById('status').innerText = d.isConnected ? '● CONNECTED' : '○ WAITING FOR PAIR';
+    document.getElementById('status').style.color = d.isConnected ? '#4ade80' : '#fbbf24';
+  }catch(e){}
+}
+checkStatus();
+setInterval(checkStatus, 5000);
+document.getElementById('num').addEventListener('keydown', e=>{ if(e.key==='Enter') generate(); });
+</script>
+</body>
+  </html>
