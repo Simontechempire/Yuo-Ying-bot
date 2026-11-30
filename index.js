@@ -337,5 +337,4 @@ module.exports.YueYingConnection=startConnection;
 if(require.main===module){
 startConnection().catch(e=>{ console.log(e.message); setTimeout(()=>startConnection(), 3000); });
   
-if(!ok) console.log(chalk.red(`Exec err ${rawCmd}: ${lastErr?.message}`));
-           
+
